@@ -39,7 +39,7 @@ h2,h3{margin:.2em 0 .5em}.m{color:var(--m)}.void{text-decoration:line-through;op
 .qg{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:800px){.qg{grid-template-columns:1fr}}.qc{background:var(--c);border:1px solid var(--b);border-left:8px solid var(--w);border-radius:12px;padding:12px;margin-bottom:8px}.qc.rd{border-left-color:var(--a)}.qn{font-size:34px;font-weight:800;line-height:1}.tg{font-size:13px;border-radius:99px;padding:1px 9px;background:var(--y);color:var(--w)}.tg.pd{background:var(--a);color:var(--a2)}#qb:not(:empty){background:var(--r);color:#fff;border-radius:99px;padding:0 7px;font-size:13px;margin-left:5px}
 @media print{body *{visibility:hidden}.rc,.rc *{visibility:visible}.rc{position:absolute;left:0;top:0;width:100%}}
 </style></head><body>
-<div class="ov on" id="lg" style="z-index:100"><div class="md"><h2>POS ร้านค้า</h2><p class="m">เข้าสู่ระบบหรือสมัครสมาชิกเพื่อใช้งานร้านของคุณ</p><input id="le" type="email" placeholder="อีเมล" autocomplete="username"><br><br><input id="lp" type="password" placeholder="รหัสผ่าน (อย่างน้อย 6 ตัว)" autocomplete="current-password"><p id="lx" style="color:var(--r)"></p><div class="row"><button class="p" id="li">เข้าสู่ระบบ</button><button id="lr">สมัครสมาชิก</button></div><br><button style="width:100%" id="lf">ลืมรหัสผ่าน</button></div></div>
+<div class="ov on" id="lg" style="z-index:100"><div class="md"><h2>POS ร้านค้า</h2><p class="m">เข้าสู่ระบบหรือสมัครสมาชิกเพื่อใช้งานร้านของคุณ</p><input id="le" type="email" placeholder="อีเมล" autocomplete="username"><br><br><input id="lp" type="password" placeholder="รหัสผ่าน (อย่างน้อย 6 ตัว)" autocomplete="current-password"><p id="lx" style="color:var(--r)"></p><div class="row"><button class="p" id="li">เข้าสู่ระบบ</button><button id="lr">สมัครสมาชิก</button></div><br><button style="width:100%" id="lgg">เข้าสู่ระบบด้วย Google</button><br><br><button style="width:100%" id="lf">ลืมรหัสผ่าน</button></div></div>
 <nav><b id="sn"></b><button data-t="sale">ขาย</button><button data-t="queue">คิว<span id="qb"></span></button><button data-t="bills">บิล</button><button data-t="rep">รายงาน</button><button data-t="menu">เมนู</button><button data-t="set">ตั้งค่า</button></nav>
 <main>
 <section id="sale"><div class="sale"><div><input id="sq" placeholder="ค้นหาเมนู" oninput="q=this.value;rGrid()"><div class="chips" id="cats"></div><div class="grid" id="grid"></div></div>
@@ -152,13 +152,13 @@ $('#imp').onchange=e=>{const r=new FileReader();r.onload=()=>{try{const d=JSON.p
 setInterval(()=>{if($('#queue').classList.contains('on'))rQ()},30000);
 </script><script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut,GoogleAuthProvider,signInWithPopup}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import{getFirestore,doc,setDoc,getDoc,getDocs,deleteDoc,onSnapshot,collection,query,where}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 /* ===== วางค่า firebaseConfig ของคุณตรงนี้ ===== */
 const cfg={apiKey:"AIzaSyAaQR6B_1HMVNwm7qo-Co6Yu1JYDRLcAMU",authDomain:"tes55-93dc5.firebaseapp.com",projectId:"tes55-93dc5",storageBucket:"tes55-93dc5.firebasestorage.app",messagingSenderId:"386011786184",appId:"1:386011786184:web:313623cd15e2b850662efd"};
 /* ============================================ */
-const g=i=>document.getElementById(i),E={'auth/invalid-credential':'อีเมลหรือรหัสผ่านไม่ถูกต้อง','auth/invalid-email':'รูปแบบอีเมลไม่ถูกต้อง','auth/email-already-in-use':'อีเมลนี้สมัครแล้ว','auth/weak-password':'รหัสผ่านสั้นเกินไป (อย่างน้อย 6 ตัว)','auth/network-request-failed':'เชื่อมต่ออินเทอร์เน็ตไม่ได้','auth/too-many-requests':'ลองบ่อยเกินไป รอสักครู่','auth/missing-password':'กรอกรหัสผ่าน'};
-const em=e=>{g('lx').textContent=E[e.code]||'เกิดข้อผิดพลาด ('+e.code+')'};
+const g=i=>document.getElementById(i),E={'auth/invalid-credential':'อีเมลหรือรหัสผ่านไม่ถูกต้อง','auth/invalid-email':'รูปแบบอีเมลไม่ถูกต้อง','auth/email-already-in-use':'อีเมลนี้สมัครแล้ว','auth/weak-password':'รหัสผ่านสั้นเกินไป (อย่างน้อย 6 ตัว)','auth/network-request-failed':'เชื่อมต่ออินเทอร์เน็ตไม่ได้','auth/too-many-requests':'ลองบ่อยเกินไป รอสักครู่','auth/missing-password':'กรอกรหัสผ่าน','auth/popup-closed-by-user':'','auth/cancelled-popup-request':'','auth/popup-blocked':'เบราว์เซอร์บล็อกหน้าต่างล็อกอิน กรุณาอนุญาตป๊อปอัป','auth/operation-not-allowed':'ยังไม่ได้เปิดการล็อกอินวิธีนี้ใน Firebase','auth/unauthorized-domain':'โดเมนนี้ยังไม่ได้เพิ่มใน Authorized domains ของ Firebase'};
+const em=e=>{g('lx').textContent=e.code in E?E[e.code]:'เกิดข้อผิดพลาด ('+e.code+')'};
 let db,au,U,last='',unsub;const cl=o=>JSON.parse(JSON.stringify(o));
 const sd=(p,o)=>setDoc(doc(db,'shops',U,...p),cl(o)).catch(e=>alert('บันทึกขึ้นระบบไม่สำเร็จ: '+(e.code||e.message)));
 window.FB={main:o=>{if(!U)return;const p=pick(o),j=JSON.stringify(p);if(j==last)return;last=j;sd([],p)},
@@ -170,6 +170,7 @@ else{const app=initializeApp(cfg);au=getAuth(app);db=getFirestore(app);
 const em1=()=>g('le').value.trim();
 g('li').onclick=()=>signInWithEmailAndPassword(au,em1(),g('lp').value).catch(em);
 g('lr').onclick=()=>createUserWithEmailAndPassword(au,em1(),g('lp').value).catch(em);
+g('lgg').onclick=()=>signInWithPopup(au,new GoogleAuthProvider()).catch(em);
 g('lf').onclick=()=>em1()?sendPasswordResetEmail(au,em1()).then(()=>{g('lx').textContent='ส่งลิงก์รีเซ็ตรหัสผ่านไปที่อีเมลแล้ว'}).catch(em):(g('lx').textContent='กรอกอีเมลก่อน');
 onAuthStateChanged(au,async u=>{if(unsub){unsub();unsub=0}
 if(!u){U=null;reset();g('lp').value='';g('lg').classList.add('on');return}
