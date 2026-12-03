@@ -155,7 +155,7 @@ import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-ap
 import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import{getFirestore,doc,setDoc,getDoc,getDocs,deleteDoc,onSnapshot,collection,query,where}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 /* ===== วางค่า firebaseConfig ของคุณตรงนี้ ===== */
-const cfg={apiKey:"",authDomain:"",projectId:"",appId:""};
+const cfg={apiKey:"AIzaSyAaQR6B_1HMVNwm7qo-Co6Yu1JYDRLcAMU",authDomain:"tes55-93dc5.firebaseapp.com",projectId:"tes55-93dc5",storageBucket:"tes55-93dc5.firebasestorage.app",messagingSenderId:"386011786184",appId:"1:386011786184:web:313623cd15e2b850662efd"};
 /* ============================================ */
 const g=i=>document.getElementById(i),E={'auth/invalid-credential':'อีเมลหรือรหัสผ่านไม่ถูกต้อง','auth/invalid-email':'รูปแบบอีเมลไม่ถูกต้อง','auth/email-already-in-use':'อีเมลนี้สมัครแล้ว','auth/weak-password':'รหัสผ่านสั้นเกินไป (อย่างน้อย 6 ตัว)','auth/network-request-failed':'เชื่อมต่ออินเทอร์เน็ตไม่ได้','auth/too-many-requests':'ลองบ่อยเกินไป รอสักครู่','auth/missing-password':'กรอกรหัสผ่าน'};
 const em=e=>{g('lx').textContent=E[e.code]||'เกิดข้อผิดพลาด ('+e.code+')'};
